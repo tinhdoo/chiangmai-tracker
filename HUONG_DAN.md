@@ -51,9 +51,29 @@ Mặc định ai có link cũng xem được dashboard. Để chỉ email của 
 3. Domain: `chiangmai-tracker.pages.dev`. Policy: **Allow**, Include → **Emails** → nhập email của bạn.
 4. Từ giờ, khi mở dashboard, Cloudflare gửi mã đăng nhập vào email của bạn.
 
+### Bước 6 (nên làm) — Sửa cài đặt ngay trên dashboard
+Làm bước này thì bạn đổi được ngày bay, giá mục tiêu… và bấm **▶ Kiểm tra ngay** ngay trên dashboard, kể cả trên điện thoại, không cần mở GitHub.
+
+1. **Tạo token GitHub chỉ dùng cho repo này:** vào https://github.com/settings/personal-access-tokens/new
+   - Token name: `chiangmai-dashboard`. Expiration: chọn thời hạn dài, ví dụ 1 năm. Hết hạn thì bạn tạo token mới.
+   - Repository access: **Only select repositories**, chọn **chiangmai-tracker**.
+   - Permissions → Repository permissions: **Contents** chọn *Read and write*, **Actions** chọn *Read and write*.
+   - Bấm **Generate token**, rồi copy token.
+2. Vào repo → Settings → Secrets and variables → Actions, thêm 2 secret:
+
+   | Tên secret | Giá trị |
+   |---|---|
+   | `DASHBOARD_GH_TOKEN` | token vừa tạo |
+   | `DASHBOARD_PASSWORD` | mật khẩu tự đặt để mở khoá chức năng sửa (nên từ 12 ký tự trở lên) |
+
+3. Vào Actions → **Run workflow** một lần. Từ đó, trên dashboard sẽ có ô **Mật khẩu dashboard**. Nhập một lần và tick “Ghi nhớ trên thiết bị này”.
+
+Người khác có link dashboard vẫn chỉ xem được, không sửa được nếu không biết mật khẩu.
+
 ### Dùng hằng ngày
-- **Kiểm tra ngay**: trên dashboard bấm **▶ Kiểm tra ngay**, hoặc vào GitHub → Actions → Run workflow.
-- **Đổi ngày bay / giá mục tiêu**: trên dashboard bấm **✏️ Sửa ngày bay**. Trang sửa file `config.json` trên GitHub sẽ mở ra; ngày viết dạng `"2027-11-12"`. Bấm **Commit changes** là phần mềm tự kiểm tra lại với ngày mới.
+- **Kiểm tra ngay**: trên dashboard bấm **▶ Kiểm tra ngay**.
+- **Đổi ngày bay / giá mục tiêu**: mở **⚙️ Cài đặt theo dõi** trên dashboard, sửa rồi bấm **Lưu cài đặt**. Khoảng 2–3 phút sau, trang tự cập nhật với kết quả mới.
+- Nếu chưa làm bước 6, nút **✏️ Sửa ngày bay** sẽ mở trang sửa file `config.json` trên GitHub. Ở đó ngày viết dạng `"2027-11-12"`, sửa xong bấm **Commit changes**.
 - Tin tức được kiểm tra mỗi 3 giờ, giá vé mỗi 6 giờ. Lịch chạy của GitHub có thể trễ 10–30 phút, đó là bình thường.
 
 ---

@@ -148,7 +148,7 @@
   <div class="grid two">
     <div class="card">
       <div id="staticNote"></div>
-      <details id="settingsBox" class="local-only">
+      <details id="settingsBox">
         <summary>⚙️ Cài đặt theo dõi</summary>
         <div id="settings"></div>
       </details>
@@ -166,6 +166,7 @@ const SERIES_VARS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--
 const STATIC = new URLSearchParams(location.search).has("static") ||
   (location.protocol !== "file:" && !["localhost", "127.0.0.1"].includes(location.hostname));
 let chartView = "routes";
+const STATIC_MODE = () => state && state.mode === "static";
 const openOffers = new Set();
 let state = null, polling = null, settingsRendered = false;
 
@@ -214,9 +215,12 @@ function render() {
   bf.disabled = status.flights.running; bn.disabled = status.news.running;
   bf.innerHTML = status.flights.running ? `<span class="spin"></span> Đang kiểm tra ${esc(status.flights.progress)}` : "Kiểm tra giá ngay";
   bn.innerHTML = status.news.running ? `<span class="spin"></span> Đang đọc tin…` : "Kiểm tra tin ngay";
-  if (state.mode === "static") renderStaticNote(); else renderSetup();
+  if (state.mode !== "static") renderSetup();
   renderChartView(); renderTiles(); renderChart(); renderTable(); renderNews(); renderAlerts();
-  if (state.mode !== "static" && !settingsRendered) { renderSettings(); settingsRendered = true; }
+  if (!settingsRendered) {
+    settingsRendered = true;
+    if (state.mode === "static") renderStaticNote(); else renderSettings();
+  }
 }
 
 function renderSetup() {
@@ -413,14 +417,52 @@ function renderTable() {
   $("tableNote").textContent = "Giá một chiều, hạng phổ thông, 1 người lớn, lấy từ Google Flights. Bấm vào giá để mở trang đặt vé.";
 }
 
-function renderStaticNote() {
+const PW_KEY = "cmt_dashboard_pw";
+async function online(action, body = {}) {
+  const typed = $("sPw") ? $("sPw").value : "";
+  const password = typed || localStorage.getItem(PW_KEY) || "";
+  if (!password) throw new Error("Nhập mật khẩu dashboard trước");
+  const r = await fetch("/api/" + action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, password }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { localStorage.removeItem(PW_KEY); throw new Error("Sai mật khẩu"); }
+  if (!r.ok) throw new Error(j.error || "Lỗi " + r.status);
+  if (typed && $("sRemember") && $("sRemember").checked) localStorage.setItem(PW_KEY, typed);
+  return j;
+}
+
+async function renderStaticNote() {
   const repo = state.repo;
-  $("staticNote").innerHTML = `<h2>⚙️ Cài đặt & kiểm tra</h2>
-    <p class="small" style="margin-top:0">Bản này chạy tự động trên GitHub Actions (giá vé mỗi ${state.config.flights.check_every_hours} giờ, tin tức mỗi ${state.config.news.check_every_hours} giờ), kể cả khi laptop tắt.</p>
-    ${repo ? `<div class="actions" style="margin-bottom:8px">
+  let enabled = false;
+  try { const r = await fetch("/api/status", { cache: "no-store" }); enabled = r.ok && (await r.json()).enabled; } catch { /* chưa cài Functions */ }
+  const intro = `<h2>⚙️ Cài đặt & kiểm tra</h2>
+    <p class="small" style="margin-top:0">Chạy tự động trên GitHub Actions (giá vé mỗi ${state.config.flights.check_every_hours} giờ, tin tức mỗi ${state.config.news.check_every_hours} giờ), kể cả khi laptop tắt.</p>`;
+  if (!enabled) {
+    $("settingsBox").style.display = "none";
+    $("staticNote").innerHTML = intro + (repo ? `<div class="actions" style="margin-bottom:8px">
       <a href="https://github.com/${esc(repo)}/actions/workflows/tracker.yml" target="_blank" rel="noopener"><button>▶ Kiểm tra ngay</button></a>
       <a href="https://github.com/${esc(repo)}/edit/main/config.json" target="_blank" rel="noopener"><button>✏️ Sửa ngày bay / giá mục tiêu</button></a></div>
-      <p class="small">“Kiểm tra ngay”: bấm <b>Run workflow</b> trên trang GitHub, khoảng 2–3 phút sau tải lại trang này.</p>` : ""}`;
+      <p class="small">Muốn sửa trực tiếp tại đây: làm bước 6 trong HUONG_DAN.md (tạo mật khẩu dashboard).</p>` : "");
+    return;
+  }
+  const saved = !!localStorage.getItem(PW_KEY);
+  $("staticNote").innerHTML = intro + `
+    <div id="pwBox">${saved
+      ? `<p class="small">🔑 Đã ghi nhớ mật khẩu trên thiết bị này · <button class="linkbtn" id="sForget">Quên mật khẩu</button></p>`
+      : `<div class="row"><div><label for="sPw">Mật khẩu dashboard</label><input id="sPw" type="password" autocomplete="current-password"></div></div>
+         <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="sRemember" type="checkbox" checked style="width:auto">Ghi nhớ trên thiết bị này</label>`}</div>
+    <div class="actions" style="margin:10px 0 4px"><button id="sRun">▶ Kiểm tra ngay</button></div>
+    <div class="msg" id="runMsg"></div>`;
+  if ($("sForget")) $("sForget").onclick = () => { localStorage.removeItem(PW_KEY); renderStaticNote(); };
+  $("sRun").onclick = async () => {
+    const msg = $("runMsg"); msg.className = "msg"; msg.textContent = "Đang gửi yêu cầu…";
+    try {
+      await online("run");
+      msg.className = "msg ok"; msg.textContent = "Đã bắt đầu kiểm tra. Khoảng 2–3 phút nữa trang sẽ tự cập nhật.";
+      if ($("sPw") && localStorage.getItem(PW_KEY)) renderStaticNote();
+      setTimeout(load, 150000);
+    } catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
+  };
+  renderSettings();
 }
 
 function renderNews() {
@@ -454,20 +496,30 @@ function renderSettings() {
         <option value="0" ${f.max_stops === 0 ? "selected" : ""}>Chỉ bay thẳng</option>
         <option value="1" ${f.max_stops === 1 ? "selected" : ""}>Tối đa 1 điểm dừng</option></select></div>
     </div>
-    <label>Telegram</label>
-    <div class="small">${tg.configured ? `Đã kết nối (token ${esc(tg.token_hint)}, chat ${esc(tg.chat_id)})` : "Chưa kết nối"}</div>
+    ${STATIC_MODE() ? "" : `<label>Telegram</label>
+    <div class="small">${tg.configured ? `Đã kết nối (token ${esc(tg.token_hint)}, chat ${esc(tg.chat_id)})` : "Chưa kết nối"}</div>`}
     <div class="row" style="margin-top:14px">
       <button class="primary" id="sSave">Lưu cài đặt</button>
-      ${tg.configured ? '<button id="sTest">Gửi tin thử Telegram</button>' : ""}
+      ${tg.configured && !STATIC_MODE() ? '<button id="sTest">Gửi tin thử Telegram</button>' : ""}
     </div>
     <div class="msg" id="sMsg"></div>
     <p class="small">💡 Lễ hội Yi Peng 2027 dự kiến khoảng giữa tháng 11/2027 (chưa có lịch chính thức). Khi có tin chốt ngày, hãy cập nhật ngày bay ở đây.</p>`;
   const list = (id) => $(id).value.split(",").map((s) => s.trim()).filter(Boolean);
   $("sSave").onclick = async () => {
     const msg = $("sMsg"); msg.className = "msg";
+    const flights = { origins: list("sOrigins"), outbound_dates: list("sOut"), return_dates: list("sRet"),
+      target_price_vnd: $("sTarget").value, min_drop_percent: $("sDrop").value, check_every_hours: $("sEvery").value, max_stops: $("sStops").value };
     try {
-      await api("/api/config", { flights: { origins: list("sOrigins"), outbound_dates: list("sOut"), return_dates: list("sRet"),
-        target_price_vnd: $("sTarget").value, min_drop_percent: $("sDrop").value, check_every_hours: $("sEvery").value, max_stops: $("sStops").value } });
+      if (STATIC_MODE()) {
+        msg.textContent = "Đang lưu…";
+        const r = await online("config", { flights });
+        Object.assign(state.config.flights, r.flights);
+        msg.className = "msg ok";
+        msg.textContent = "Đã lưu lên GitHub. Phần mềm đang kiểm tra lại với cài đặt mới — khoảng 2–3 phút nữa trang sẽ tự cập nhật.";
+        setTimeout(() => { settingsRendered = false; load(); }, 150000);
+        return;
+      }
+      await api("/api/config", { flights });
       msg.className = "msg ok"; msg.textContent = "Đã lưu.";
       settingsRendered = false; load();
     } catch (e) { msg.className = "msg err"; msg.textContent = e.message; }
