@@ -1,0 +1,84 @@
+{
+  "flights": {
+    "origins": [
+      "HAN",
+      "DAD"
+    ],
+    "destination": "CNX",
+    "outbound_dates": [
+      "2027-11-11",
+      "2027-11-12",
+      "2027-11-13"
+    ],
+    "return_dates": [
+      "2027-11-15",
+      "2027-11-16",
+      "2027-11-17"
+    ],
+    "adults": 1,
+    "max_stops": null,
+    "target_price_vnd": 5000000,
+    "min_drop_percent": 3,
+    "check_every_hours": 6
+  },
+  "news": {
+    "queries": [
+      {
+        "q": "\"Yi Peng\" OR \"Yee Peng\" Chiang Mai",
+        "hl": "en-US",
+        "gl": "US",
+        "ceid": "US:en"
+      },
+      {
+        "q": "Chiang Mai lantern festival 2027",
+        "hl": "en-US",
+        "gl": "US",
+        "ceid": "US:en"
+      },
+      {
+        "q": "lễ hội thả đèn trời Chiang Mai",
+        "hl": "vi",
+        "gl": "VN",
+        "ceid": "VN:vi"
+      },
+      {
+        "q": "ยี่เป็ง เชียงใหม่",
+        "hl": "th",
+        "gl": "TH",
+        "ceid": "TH:th"
+      }
+    ],
+    "keywords": [
+      "yi peng",
+      "yee peng",
+      "yipeng",
+      "lantern",
+      "đèn trời",
+      "thả đèn",
+      "loy krathong",
+      "ยี่เป็ง",
+      "โคมลอย",
+      "ลอยกระทง"
+    ],
+    "important_keywords": [
+      "2027",
+      "ticket",
+      "date",
+      "schedule",
+      "announce",
+      "lịch",
+      "vé",
+      "ngày",
+      "cancel",
+      "ban",
+      "huỷ",
+      "hủy",
+      "cấm"
+    ],
+    "check_every_hours": 3
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787
+  }
+}

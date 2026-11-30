@@ -1,0 +1,80 @@
+name: Chiang Mai tracker
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # mỗi 3 giờ; giá vé được kiểm tra khi tới hạn theo config.json
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Kiểm tra giá vé ngay (bỏ qua lịch)"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ["config.json", "static/**", "tracker/**", "run_checks.py", ".github/workflows/tracker.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Ho_Chi_Minh
+  CF_PROJECT: chiangmai-tracker
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tải dữ liệu đã lưu (nhánh data)
+        run: |
+          mkdir -p data
+          if git fetch --depth=1 origin data 2>/dev/null; then
+            git show FETCH_HEAD:tracker.db > data/tracker.db
+            echo "Đã tải dữ liệu cũ"
+          else
+            echo "Chưa có dữ liệu cũ — chạy lần đầu"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Kiểm tra giá vé & tin tức
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_FLIGHTS: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.force) }}
+        run: python run_checks.py
+
+      - name: Lưu dữ liệu (nhánh data, chỉ giữ bản mới nhất)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tmp=$(mktemp -d)
+          cp data/tracker.db "$tmp/"
+          cd "$tmp"
+          git init -q -b data
+          git add tracker.db
+          git -c user.name="tracker-bot" -c user.email="actions@users.noreply.github.com" commit -qm "data $(date -Iseconds)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+
+      - name: Đưa dashboard lên Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Chưa cài CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID — bỏ qua bước đưa dashboard lên mạng"
+            exit 0
+          fi
+          npx --yes wrangler@4 pages project create "$CF_PROJECT" --production-branch=main >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy site --project-name="$CF_PROJECT" --branch=main --commit-dirty=true
