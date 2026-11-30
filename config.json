@@ -17,7 +17,7 @@
     ],
     "adults": 1,
     "max_stops": null,
-    "target_price_vnd": 5000000,
+    "target_price_vnd": 4000000,
     "min_drop_percent": 3,
     "check_every_hours": 6
   },
