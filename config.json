@@ -24,7 +24,7 @@
   "news": {
     "queries": [
       {
-        "q": "\"Yi Peng\" OR \"Yee Peng\" Chiang Mai",
+        "q": "\"Yi Peng\" OR \"Yee Peng\" 2027",
         "hl": "en-US",
         "gl": "US",
         "ceid": "US:en"
@@ -36,44 +36,77 @@
         "ceid": "US:en"
       },
       {
-        "q": "lễ hội thả đèn trời Chiang Mai",
+        "q": "Chiang Mai 2027 Yi Peng",
+        "hl": "en-TH",
+        "gl": "TH",
+        "ceid": "TH:en"
+      },
+      {
+        "q": "lễ hội thả đèn Chiang Mai 2027",
         "hl": "vi",
         "gl": "VN",
         "ceid": "VN:vi"
       },
       {
-        "q": "ยี่เป็ง เชียงใหม่",
+        "q": "ยี่เป็ง เชียงใหม่ 2570",
+        "hl": "th",
+        "gl": "TH",
+        "ceid": "TH:th"
+      },
+      {
+        "q": "ยี่เป็ง 2027",
         "hl": "th",
         "gl": "TH",
         "ceid": "TH:th"
       }
     ],
-    "keywords": [
-      "yi peng",
-      "yee peng",
-      "yipeng",
-      "lantern",
-      "đèn trời",
-      "thả đèn",
-      "loy krathong",
-      "ยี่เป็ง",
-      "โคมลอย",
-      "ลอยกระทง"
+    "match_groups": [
+      [
+        "chiang mai",
+        "chiangmai",
+        "เชียงใหม่",
+        "yi peng",
+        "yee peng",
+        "yipeng",
+        "ยี่เป็ง"
+      ],
+      [
+        "2027",
+        "2570"
+      ],
+      [
+        "yi peng",
+        "yee peng",
+        "yipeng",
+        "lantern",
+        "đèn trời",
+        "thả đèn",
+        "đèn lồng",
+        "loy krathong",
+        "ยี่เป็ง",
+        "โคมลอย",
+        "ลอยกระทง"
+      ]
     ],
     "important_keywords": [
-      "2027",
       "ticket",
       "date",
       "schedule",
       "announce",
+      "official",
+      "cancel",
+      "ban",
       "lịch",
       "vé",
       "ngày",
-      "cancel",
-      "ban",
+      "chính thức",
       "huỷ",
       "hủy",
-      "cấm"
+      "cấm",
+      "บัตร",
+      "กำหนดการ",
+      "ยกเลิก",
+      "ห้าม"
     ],
     "check_every_hours": 3
   },

@@ -26,18 +26,92 @@ DEFAULT = {
     },
     "news": {
         "queries": [
-            {"q": "\"Yi Peng\" OR \"Yee Peng\" Chiang Mai", "hl": "en-US", "gl": "US", "ceid": "US:en"},
-            {"q": "Chiang Mai lantern festival 2027", "hl": "en-US", "gl": "US", "ceid": "US:en"},
-            {"q": "lễ hội thả đèn trời Chiang Mai", "hl": "vi", "gl": "VN", "ceid": "VN:vi"},
-            {"q": "ยี่เป็ง เชียงใหม่", "hl": "th", "gl": "TH", "ceid": "TH:th"},
+            {
+                "q": "\"Yi Peng\" OR \"Yee Peng\" 2027",
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en"
+            },
+            {
+                "q": "Chiang Mai lantern festival 2027",
+                "hl": "en-US",
+                "gl": "US",
+                "ceid": "US:en"
+            },
+            {
+                "q": "Chiang Mai 2027 Yi Peng",
+                "hl": "en-TH",
+                "gl": "TH",
+                "ceid": "TH:en"
+            },
+            {
+                "q": "lễ hội thả đèn Chiang Mai 2027",
+                "hl": "vi",
+                "gl": "VN",
+                "ceid": "VN:vi"
+            },
+            {
+                "q": "ยี่เป็ง เชียงใหม่ 2570",
+                "hl": "th",
+                "gl": "TH",
+                "ceid": "TH:th"
+            },
+            {
+                "q": "ยี่เป็ง 2027",
+                "hl": "th",
+                "gl": "TH",
+                "ceid": "TH:th"
+            }
         ],
-        # Tiêu đề phải chứa ít nhất một từ khoá (không phân biệt hoa thường)
-        "keywords": ["yi peng", "yee peng", "yipeng", "lantern", "đèn trời", "thả đèn", "loy krathong",
-                     "ยี่เป็ง", "โคมลอย", "ลอยกระทง"],
-        # Tin chứa các từ này được đánh dấu QUAN TRỌNG (thường là thông báo lịch / vé)
-        "important_keywords": ["2027", "ticket", "date", "schedule", "announce", "lịch", "vé", "ngày",
-                               "cancel", "ban", "huỷ", "hủy", "cấm"],
-        "check_every_hours": 3,
+        "match_groups": [
+            [
+                "chiang mai",
+                "chiangmai",
+                "เชียงใหม่",
+                "yi peng",
+                "yee peng",
+                "yipeng",
+                "ยี่เป็ง"
+            ],
+            [
+                "2027",
+                "2570"
+            ],
+            [
+                "yi peng",
+                "yee peng",
+                "yipeng",
+                "lantern",
+                "đèn trời",
+                "thả đèn",
+                "đèn lồng",
+                "loy krathong",
+                "ยี่เป็ง",
+                "โคมลอย",
+                "ลอยกระทง"
+            ]
+        ],
+        "important_keywords": [
+            "ticket",
+            "date",
+            "schedule",
+            "announce",
+            "official",
+            "cancel",
+            "ban",
+            "lịch",
+            "vé",
+            "ngày",
+            "chính thức",
+            "huỷ",
+            "hủy",
+            "cấm",
+            "บัตร",
+            "กำหนดการ",
+            "ยกเลิก",
+            "ห้าม"
+        ],
+        "check_every_hours": 3
     },
     "server": {"host": "127.0.0.1", "port": 8787},
 }

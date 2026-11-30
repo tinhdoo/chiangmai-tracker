@@ -38,10 +38,30 @@ def _key(title):
     return hashlib.sha1(title.lower().strip().encode()).hexdigest()
 
 
+def _groups(cfg):
+    """Mỗi nhóm là một danh sách từ khoá; tin phải khớp ÍT NHẤT MỘT từ trong MỖI nhóm."""
+    groups = cfg.get("match_groups") or [cfg.get("keywords", [])]
+    return [[k.lower() for k in g] for g in groups if g]
+
+
+def matches(title, groups):
+    t = title.lower()
+    return all(any(k in t for k in g) for g in groups)
+
+
+def purge_unmatched(groups):
+    """Xoá các tin đã lưu không còn khớp bộ lọc hiện tại (ví dụ sau khi siết bộ lọc)."""
+    gone = [r["id"] for r in db.query("SELECT id, title FROM news") if not matches(r["title"], groups)]
+    for i in gone:
+        db.execute("DELETE FROM news WHERE id=?", (i,))
+    return len(gone)
+
+
 def check_all():
     cfg = config.load()["news"]
-    keywords = [k.lower() for k in cfg["keywords"]]
+    groups = _groups(cfg)
     important = [k.lower() for k in cfg["important_keywords"]]
+    purged = purge_unmatched(groups)
     first_run = db.get_meta("news_baseline_done") is None
     new_items, errors = [], []
 
@@ -53,7 +73,7 @@ def check_all():
             continue
         for it in items:
             t = it["title"].lower()
-            if not any(k in t for k in keywords):
+            if not matches(it["title"], groups):
                 continue
             key = _key(it["title"])
             if db.query("SELECT 1 FROM news WHERE id=?", (key,)):
@@ -73,7 +93,7 @@ def check_all():
         db.set_meta("news_baseline_done", db.now())
         n = db.query("SELECT COUNT(*) AS n FROM news")[0]["n"]
         telegram.send(
-            f"🏮 <b>Bắt đầu theo dõi tin lễ hội thả đèn Chiang Mai</b>\n"
+            f"🏮 <b>Bắt đầu theo dõi tin lễ hội thả đèn Chiang Mai 2027</b>\n"
             f"Đã ghi nhận {n} bài cũ. Từ giờ bạn sẽ nhận tin mới ngay khi có.",
             "news",
         )
@@ -91,4 +111,4 @@ def check_all():
             db.execute("UPDATE news SET notified=1 WHERE id=?", (it["id"],))
 
     db.set_meta("last_news_check", db.now())
-    return {"new": len(new_items), "baseline": first_run, "errors": errors}
+    return {"new": len(new_items), "baseline": first_run, "purged": purged, "errors": errors}
