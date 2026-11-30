@@ -3,161 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1630">
 <title>Chiang Mai Lantern Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --bg: #f6f5f2; --surface: #fcfcfb; --border: #e4e2dc;
-    --text: #0b0b0b; --text-2: #52514e; --muted: #85837d;
-    --accent: #c2410c; --accent-soft: #fdeee4;
-    --grid: #ebe9e4;
+    --bg: #f4f3f0; --surface: #ffffff; --surface-2: #f8f7f4; --border: #e6e3dc; --border-strong: #d6d2c8;
+    --text: #14130f; --text-2: #55534d; --muted: #8a877f;
+    --accent: #e0780b; --accent-strong: #c25e00; --accent-soft: #fff1e0; --on-accent: #fff;
+    --grid: #eeece6;
     --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
     --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
-    --good: #0f7b3e; --good-soft: #e3f4ea; --warn: #9a6700; --warn-soft: #fbf1d6;
-    --bad: #b42318; --bad-soft: #fde8e6;
+    --good: #0f7b3e; --good-soft: #e5f5eb; --warn: #946200; --warn-soft: #fcf2d9;
+    --bad: #b42318; --bad-soft: #fdeceb;
+    --shadow: 0 1px 2px rgba(20, 19, 15, .04), 0 4px 16px rgba(20, 19, 15, .05);
+    --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --bg: #121211; --surface: #1a1a19; --border: #2e2d2a;
-      --text: #f0efec; --text-2: #c3c2b7; --muted: #8f8d85;
-      --accent: #f08a4b; --accent-soft: #3a2417;
-      --grid: #2a2927;
+      --bg: #0d0f14; --surface: #161922; --surface-2: #1c2029; --border: #262a35; --border-strong: #343947;
+      --text: #f1efe9; --text-2: #c2c0b8; --muted: #8b8a85;
+      --accent: #f59e3b; --accent-strong: #ffb45e; --accent-soft: #33240f; --on-accent: #1b1204;
+      --grid: #232733;
       --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
       --s5: #d55181; --s6: #0ca30c; --s7: #9085e9; --s8: #e66767;
-      --good: #4cc47e; --good-soft: #15291d; --warn: #e0b54a; --warn-soft: #2c2412;
-      --bad: #f2776c; --bad-soft: #321816;
+      --good: #4cc47e; --good-soft: #13281c; --warn: #e3b64e; --warn-soft: #2c2411;
+      --bad: #f2776c; --bad-soft: #331817;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
     }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
-  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
-  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
-  h1 span { color: var(--accent); }
-  .sub { color: var(--text-2); margin-top: 2px; }
-  h2 { font-size: 15px; margin: 0 0 12px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 14px/1.55 "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+         background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 64px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; margin: 16px 0 20px; border-radius: 22px; color: #f6f1e7;
+          padding: 26px 28px 24px; isolation: isolate;
+          background:
+            radial-gradient(120% 140% at 85% -20%, rgba(255, 170, 60, .28), transparent 55%),
+            radial-gradient(90% 120% at 0% 120%, rgba(98, 80, 214, .35), transparent 60%),
+            linear-gradient(160deg, #0f1630 0%, #1a1440 55%, #2a1638 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .9;
+    background-image:
+      radial-gradient(3px 4px at 12% 30%, #ffb35c, transparent 70%), radial-gradient(2px 3px at 22% 62%, #ffcf8a, transparent 70%),
+      radial-gradient(3px 4px at 36% 18%, #ff9f43, transparent 70%), radial-gradient(2px 3px at 48% 48%, #ffd59b, transparent 70%),
+      radial-gradient(4px 5px at 63% 22%, #ffae52, transparent 70%), radial-gradient(2px 3px at 72% 70%, #ffc77a, transparent 70%),
+      radial-gradient(3px 4px at 86% 40%, #ffb35c, transparent 70%), radial-gradient(2px 3px at 93% 14%, #ffe0b0, transparent 70%),
+      radial-gradient(1px 1px at 30% 80%, #fff, transparent 70%), radial-gradient(1px 1px at 55% 88%, #fff, transparent 70%),
+      radial-gradient(1px 1px at 78% 90%, #fff, transparent 70%), radial-gradient(1px 1px at 8% 85%, #fff, transparent 70%); }
+  .hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 24px;
+                background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(6px); }
+  .brand h1 { font-size: 20px; line-height: 1.2; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+  .brand p { margin: 2px 0 0; font-size: 13px; color: rgba(246, 241, 231, .72); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; padding: 5px 11px; border-radius: 99px;
+          background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: rgba(246, 241, 231, .9); }
+  .chip .live { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .2); }
+  .countdown { text-align: right; }
+  .countdown .num { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.03em;
+                    background: linear-gradient(180deg, #ffd9a0, #ff9f43); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .countdown .num small { font-size: 16px; font-weight: 600; -webkit-text-fill-color: rgba(246, 241, 231, .85); margin-left: 4px; }
+  .countdown .cap { font-size: 12.5px; color: rgba(246, 241, 231, .72); margin-top: 6px; }
+  .hero .actions { margin-top: 16px; }
+  .hero button { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); color: #fff; }
+  .hero button:hover { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); }
+  .hero button.primary { background: #ff9f43; border-color: #ff9f43; color: #1b1204; }
+  .hero button.primary:hover { background: #ffb15f; }
+  @media (max-width: 640px) {
+    .hero { padding: 20px 18px; border-radius: 18px; margin-top: 10px; }
+    .countdown { text-align: left; width: 100%; }
+    .countdown .num { font-size: 36px; }
+  }
+
+  /* ---------- layout ---------- */
+  .kpis { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
+  @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 12px 48px; }
+    .kpis { gap: 10px; }
+    .kpis .kpi { padding: 14px 13px 12px; }
+    .kpis .kpi .label { font-size: 12px; gap: 6px; }
+    .kpis .kpi .label .ico { display: none; }
+    .kpis .kpi .value { font-size: 19px; margin: 8px 0 3px; }
+    .kpis .kpi .hint { font-size: 11.5px; }
+    .card { padding: 16px; }
+    .table-scroll { margin: 0 -16px; padding: 0 16px; }
+    .brand h1 { font-size: 18px; }
+    .chip { font-size: 12px; padding: 4px 10px; }
+    .fares > thead > tr > th:nth-child(n+4), .fares > tbody > tr:not(.group):not(.offers-row) > td:nth-child(n+4) { display: none; }
+    .m-only { display: inline-flex !important; }
+    .fares th, .fares td { padding-left: 6px; padding-right: 6px; }
+    .offers-row > td { padding-left: 0; }
+  }
+  .layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+  @media (max-width: 1060px) { .layout { grid-template-columns: 1fr; } }
+  .col { display: grid; gap: 20px; min-width: 0; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+          padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0; letter-spacing: -.005em; display: flex; align-items: center; gap: 8px; }
+  h2 .ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 15px;
+            background: var(--surface-2); border: 1px solid var(--border); }
+  .sub-h { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; font-weight: 400; }
+
+  /* KPI */
+  .kpi { position: relative; padding: 18px 18px 16px; }
+  .kpi .label { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 12.5px; font-weight: 500; }
+  .kpi .label .ico { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+  .kpi .value { font-size: 26px; font-weight: 700; margin: 12px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .kpi .value.muted { color: var(--muted); font-weight: 600; }
+  .kpi .hint { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+  .meter { height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; margin-top: 10px; }
+  .meter i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+
+  /* controls */
   .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  button { font: inherit; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-           padding: 7px 14px; border-radius: 8px; cursor: pointer; }
-  button:hover { border-color: var(--muted); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button svg { width: 15px; height: 15px; vertical-align: -3px; }
+  .ico svg { width: 15px; height: 15px; color: var(--text-2); }
+  .kpi .label .ico svg { width: 14px; height: 14px; }
+  button { font: inherit; font-weight: 500; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+           padding: 8px 14px; border-radius: 10px; cursor: pointer; transition: background .15s, border-color .15s, transform .05s; }
+  button:hover { border-color: var(--muted); background: var(--surface-2); }
+  button:active { transform: translateY(1px); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  button.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
   button:disabled { opacity: .55; cursor: default; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-  .grid { display: grid; gap: 16px; }
-  .tiles { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 16px; }
-  .tile .label { color: var(--text-2); font-size: 13px; }
-  .tile .value { font-size: 26px; font-weight: 600; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-  .tile .hint { color: var(--muted); font-size: 12.5px; }
-  .two { grid-template-columns: 1.4fr 1fr; margin-top: 16px; }
-  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; }
+  label { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-2); margin: 12px 0 5px; }
+  input, select { font: inherit; width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 10px;
+                  background: var(--surface); color: var(--text); transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  select { appearance: none; padding-right: 34px; cursor: pointer;
+           background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a877f' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+           background-repeat: no-repeat; background-position: right 12px center; }
+  .row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .row > * { flex: 1; min-width: 130px; }
+  .row > button { flex: 0 0 auto; }
+  .msg { margin-top: 10px; font-size: 13px; }
+  .msg:empty { display: none; }
+  .msg.ok { color: var(--good); } .msg.err { color: var(--bad); }
+  details#settingsBox { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
+  details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "▾"; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(180deg); }
+  .linkbtn { border: 0; background: none; padding: 2px 0; color: var(--s1); font-size: 12.5px; font-weight: 500; border-radius: 4px; }
+  .linkbtn:hover { background: none; text-decoration: underline; }
+
+  /* table */
+  .table-scroll { overflow-x: auto; margin: 0 -20px; padding: 0 20px; }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { color: var(--text-2); font-weight: 500; font-size: 12.5px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; padding-top: 4px; }
   td.num, th.num { text-align: right; }
-  tr:last-child td { border-bottom: 0; }
+  td.num a { font-weight: 600; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tr.group td { background: var(--surface-2); color: var(--text-2); font-size: 12px; font-weight: 600; padding: 7px 10px; letter-spacing: .02em; }
   .route { font-weight: 600; white-space: nowrap; }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 99px; font-size: 12px; white-space: nowrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .pill.ok { background: var(--good-soft); color: var(--good); }
   .pill.wait { background: var(--warn-soft); color: var(--warn); }
   .pill.err { background: var(--bad-soft); color: var(--bad); }
+  .offers-row > td { padding: 0 10px 14px 26px; }
+  table.offers { background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border); border-collapse: separate; overflow: hidden; }
+  table.offers th, table.offers td { padding: 7px 12px; font-size: 12.5px; }
+  .best { font-size: 10.5px; color: var(--good); background: var(--good-soft); font-weight: 600; margin-left: 6px; padding: 1px 6px; border-radius: 4px; letter-spacing: .03em; }
   .small { font-size: 12.5px; color: var(--muted); }
   a { color: var(--s1); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .news li { padding: 9px 0; border-bottom: 1px solid var(--border); list-style: none; }
-  .news li:last-child { border-bottom: 0; }
-  .news ul { margin: 0; padding: 0; max-height: 520px; overflow: auto; }
-  .tag { font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
-  .setup { border-color: var(--accent); background: var(--accent-soft); margin-bottom: 16px; }
-  .setup ol { margin: 6px 0 12px; padding-left: 20px; }
-  label { display: block; font-size: 12.5px; color: var(--text-2); margin: 10px 0 4px; }
-  input, select { font: inherit; width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px;
-                  background: var(--surface); color: var(--text); }
-  .row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
-  .row > * { flex: 1; min-width: 150px; }
-  .row > button { flex: 0 0 auto; }
-  .msg { margin-top: 8px; font-size: 13px; }
-  .msg.ok { color: var(--good); } .msg.err { color: var(--bad); }
+
   /* chart */
   .chart-wrap { position: relative; }
-  .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-  .chart-head h2 { margin: 0; }
-  .chart-head select { width: auto; min-width: 240px; }
-  .linkbtn { border: 0; background: none; padding: 2px 0; color: var(--s1); font-size: 12.5px; }
-  .linkbtn:hover { text-decoration: underline; }
-  .offers-row > td { padding: 0 0 12px 18px; }
-  table.offers { background: var(--bg); border-radius: 8px; }
-  table.offers th, table.offers td { padding: 5px 10px; font-size: 12.5px; }
-  .best { font-size: 11px; color: var(--good); font-weight: 600; margin-left: 4px; }
-  body.static .local-only { display: none !important; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; color: var(--text-2); font-size: 12.5px; }
+  .card-head select { width: auto; min-width: 250px; }
+  @media (max-width: 520px) { .card-head select { width: 100%; min-width: 0; } }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px; color: var(--text-2); font-size: 12.5px; }
   .legend span { display: inline-flex; align-items: center; }
-  .legend i { width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; display: inline-block; }
-  svg text { fill: var(--muted); font-size: 11px; }
+  .legend i { width: 16px; height: 3px; border-radius: 2px; margin-right: 7px; display: inline-block; }
+  svg text { fill: var(--muted); font-size: 11px; font-family: inherit; }
   .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
-         border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+         border-radius: 12px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
          white-space: nowrap; display: none; z-index: 2; }
   .tip b { font-variant-numeric: tabular-nums; }
-  .empty { color: var(--muted); padding: 28px 0; text-align: center; }
-  .alerts li { list-style: none; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; white-space: pre-line; }
-  .alerts ul { margin: 0; padding: 0; max-height: 360px; overflow: auto; }
-  details summary { cursor: pointer; font-weight: 600; }
-  .spin { display: inline-block; width: 10px; height: 10px; border: 2px solid currentColor; border-right-color: transparent;
+  .empty { color: var(--muted); padding: 34px 12px; text-align: center; font-size: 13px; }
+  .empty .big { font-size: 28px; display: block; margin-bottom: 6px; }
+
+  /* news & alerts */
+  .feed { margin: 0; padding: 0; list-style: none; max-height: 520px; overflow: auto; }
+  .feed li { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .feed li:first-child { padding-top: 2px; }
+  .feed li:last-child { border-bottom: 0; }
+  .feed a { color: var(--text); font-weight: 500; }
+  .feed a:hover { color: var(--s1); }
+  .alerts .feed li { font-size: 13px; color: var(--text-2); }
+  .alerts .feed { max-height: 380px; }
+  .tag { font-size: 10.5px; font-weight: 700; color: var(--accent-strong); background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; margin-right: 6px; letter-spacing: .03em; }
+  .setup { border-color: var(--accent); background: var(--accent-soft); margin-bottom: 20px; }
+  .setup ol { margin: 8px 0 12px; padding-left: 20px; }
+  body.static .local-only { display: none !important; }
+  .m-only { display: none; }
+  .spin { display: inline-block; width: 11px; height: 11px; border: 2px solid currentColor; border-right-color: transparent;
           border-radius: 50%; animation: s .8s linear infinite; vertical-align: -1px; }
   @keyframes s { to { transform: rotate(360deg); } }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>🏮 Chiang Mai <span>Lantern</span> Tracker</h1>
-      <div class="sub" id="sub">Theo dõi giá vé Hà Nội / Đà Nẵng ⇄ Chiang Mai và tin lễ hội thả đèn Yi Peng</div>
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">🏮</div>
+          <div>
+            <h1>Chiang Mai Lantern Tracker</h1>
+            <p>Giá vé Hà Nội · Đà Nẵng ⇄ Chiang Mai và tin lễ hội thả đèn Yi Peng</p>
+          </div>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="actions local-only">
+          <button class="primary" id="btnFlights">Kiểm tra giá ngay</button>
+          <button id="btnNews">Kiểm tra tin ngay</button>
+        </div>
+      </div>
+      <div class="countdown" id="countdown"></div>
     </div>
-    <div class="actions local-only">
-      <button class="primary" id="btnFlights">Kiểm tra giá ngay</button>
-      <button id="btnNews">Kiểm tra tin ngay</button>
-    </div>
-  </header>
+  </section>
 
   <div id="setup"></div>
 
-  <div class="grid tiles" id="tiles"></div>
+  <div class="kpis" id="tiles"></div>
 
-  <div class="card">
-    <div class="chart-head"><h2>Giá rẻ nhất theo thời gian</h2>
-      <select id="chartView" aria-label="Chọn cách xem biểu đồ"></select></div>
-    <div class="legend" id="legend"></div>
-    <div class="chart-wrap" id="chartWrap"><div class="tip" id="tip"></div></div>
-    <p class="small" id="chartNote" style="margin:6px 0 0"></p>
-  </div>
+  <div class="layout">
+    <div class="col">
+      <div class="card">
+        <div class="card-head">
+          <div><h2><span class="ico" data-i="chart" aria-hidden="true"></span>Diễn biến giá rẻ nhất</h2></div>
+          <select id="chartView" aria-label="Chọn cách xem biểu đồ"></select>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="chart-wrap" id="chartWrap"><div class="tip" id="tip"></div></div>
+        <p class="small" id="chartNote" style="margin:8px 0 0"></p>
+      </div>
 
-  <div class="grid two">
-    <div class="card">
-      <h2>Giá vé một chiều theo ngày bay</h2>
-      <div id="table"></div>
-      <p class="small" id="tableNote"></p>
+      <div class="card">
+        <div class="card-head">
+          <div><h2><span class="ico" data-i="ticket" aria-hidden="true"></span>Giá vé theo ngày bay</h2>
+            <p class="sub-h" id="tableNote"></p></div>
+        </div>
+        <div class="table-scroll"><div id="table"></div></div>
+      </div>
     </div>
-    <div class="card news">
-      <h2>Tin lễ hội thả đèn</h2>
-      <div id="news"></div>
-    </div>
-  </div>
 
-  <div class="grid two">
-    <div class="card">
-      <div id="staticNote"></div>
-      <details id="settingsBox">
-        <summary>⚙️ Cài đặt theo dõi</summary>
-        <div id="settings"></div>
-      </details>
-    </div>
-    <div class="card alerts">
-      <h2>Thông báo đã gửi</h2>
-      <div id="alerts"></div>
+    <div class="col">
+      <div class="card">
+        <div id="staticNote"></div>
+        <details id="settingsBox">
+          <summary>Cài đặt theo dõi</summary>
+          <div id="settings"></div>
+        </details>
+      </div>
+      <div class="card news">
+        <div class="card-head"><h2><span class="ico" data-i="news" aria-hidden="true"></span>Tin lễ hội 2027</h2></div>
+        <div id="news"></div>
+      </div>
+      <div class="card alerts">
+        <div class="card-head"><h2><span class="ico" data-i="bell" aria-hidden="true"></span>Thông báo đã gửi</h2></div>
+        <div id="alerts"></div>
+      </div>
     </div>
   </div>
+  <footer>Dữ liệu giá từ Google Flights · Tin tức từ Google News · Cập nhật tự động</footer>
 </div>
 
 <script>
@@ -168,6 +297,23 @@ const STATIC = new URLSearchParams(location.search).has("static") ||
 let chartView = "routes";
 const STATIC_MODE = () => state && state.mode === "static";
 const openOffers = new Set();
+// Lễ hội Yi Peng 2027: ngày rằm tháng 12 lịch Thái, dự kiến — sửa khi có lịch chính thức
+const svg = (d) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICON = {
+  chart: svg('<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>'),
+  ticket: svg('<path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>'),
+  news: svg('<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>'),
+  bell: svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+  sliders: svg('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+  takeoff: svg('<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/>'),
+  landing: svg('<path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z"/>'),
+  target: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+  pencil: svg('<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>'),
+  play: svg('<polygon points="6 3 20 12 6 21 6 3"/>'),
+  key: svg('<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>'),
+};
+document.querySelectorAll("[data-i]").forEach((el) => { el.innerHTML = ICON[el.dataset.i] || ""; });
+const FESTIVAL = { date: "2027-11-13", label: "Yi Peng 2027" };
 let state = null, polling = null, settingsRendered = false;
 
 const $ = (id) => document.getElementById(id);
@@ -210,7 +356,7 @@ async function load() {
 
 function render() {
   const { config: cfg, meta, status } = state;
-  $("sub").textContent = `Giá vé: kiểm tra lần cuối ${dt(meta.last_flight_check)} · mỗi ${cfg.flights.check_every_hours} giờ — Tin tức: ${dt(meta.last_news_check)} · mỗi ${cfg.news.check_every_hours} giờ`;
+  renderHero();
   const bf = $("btnFlights"), bn = $("btnNews");
   bf.disabled = status.flights.running; bn.disabled = status.news.running;
   bf.innerHTML = status.flights.running ? `<span class="spin"></span> Đang kiểm tra ${esc(status.flights.progress)}` : "Kiểm tra giá ngay";
@@ -252,27 +398,43 @@ function renderSetup() {
   };
 }
 
+function renderHero() {
+  const { config: cfg, meta } = state;
+  $("chips").innerHTML = `
+    <span class="chip"><span class="live"></span>Đang theo dõi tự động</span>
+    <span class="chip">✈️ Giá vé: ${esc(dt(meta.last_flight_check))} · mỗi ${cfg.flights.check_every_hours}h</span>
+    <span class="chip">📰 Tin tức: ${esc(dt(meta.last_news_check))} · mỗi ${cfg.news.check_every_hours}h</span>`;
+  const days = Math.ceil((new Date(FESTIVAL.date + "T00:00:00") - new Date()) / 86400000);
+  $("countdown").innerHTML = days > 0
+    ? `<div class="num">${days}<small>ngày</small></div><div class="cap">tới ${FESTIVAL.label} · dự kiến ${dmy(FESTIVAL.date)}</div>`
+    : `<div class="num">🏮</div><div class="cap">${FESTIVAL.label} đang diễn ra</div>`;
+}
+
 function renderTiles() {
   const { latest, config: cfg, news } = state;
   const dest = cfg.flights.destination;
   const ok = latest.filter((r) => r.status === "ok");
   const out = ok.filter((r) => r.destination === dest).sort((a, b) => a.price - b.price)[0];
   const ret = ok.filter((r) => r.origin === dest).sort((a, b) => a.price - b.price)[0];
-  const tile = (label, r, emptyHint) => `
-    <div class="card tile"><div class="label">${label}</div>
-      <div class="value">${r ? vnd(r.price) : "—"}</div>
-      <div class="hint">${r ? `${esc(routeLabel(r.origin, r.destination))} · ${dmy(r.flight_date)} · ${esc(r.airlines)}` : emptyHint}</div></div>`;
-  const imp = news.filter((n) => n.important).length;
   const waiting = latest.length && !ok.length;
   const hint = !latest.length ? "Chưa kiểm tra lần nào" : waiting ? "Hãng chưa mở bán vé cho các ngày này" : "Chưa có giá";
   const target = cfg.flights.target_price_vnd;
+  const kpi = (icon, label, value, hintHtml, extra = "", muted = false) => `
+    <div class="card kpi"><div class="label"><span class="ico" aria-hidden="true">${icon}</span>${label}</div>
+      <div class="value${muted ? " muted" : ""}">${value}</div><div class="hint">${hintHtml}</div>${extra}</div>`;
+  const fare = (icon, label, r) => r
+    ? kpi(icon, label, vnd(r.price), `${esc(routeLabel(r.origin, r.destination))} · ${dmy(r.flight_date)}<br>${esc(r.airlines)}`)
+    : kpi(icon, label, "Chưa có giá", hint, "", true);
+  const best = [out, ret].filter(Boolean).sort((a, b) => a.price - b.price)[0];
+  const pct = best && target ? Math.min(100, Math.round((target / best.price) * 100)) : 0;
+  const meter = best ? `<div class="meter" title="Giá rẻ nhất so với mục tiêu"><i style="width:${pct}%"></i></div>` : "";
+  const imp = news.filter((n) => n.important).length;
   $("tiles").innerHTML =
-    tile("Chiều đi rẻ nhất", out, hint) +
-    tile("Chiều về rẻ nhất", ret, hint) +
-    `<div class="card tile"><div class="label">Mức giá mục tiêu (1 chiều)</div><div class="value">${vnd(target)}</div>
-       <div class="hint">Báo Telegram khi giá ≤ mức này hoặc giảm ≥ ${cfg.flights.min_drop_percent}%</div></div>` +
-    `<div class="card tile"><div class="label">Tin lễ hội</div><div class="value">${news.length}</div>
-       <div class="hint">${imp} tin quan trọng (lịch, vé, năm 2027…)</div></div>`;
+    fare(ICON.takeoff, "Chiều đi rẻ nhất", out) +
+    fare(ICON.landing, "Chiều về rẻ nhất", ret) +
+    kpi(ICON.target, "Giá mục tiêu (1 chiều)", vnd(target),
+      best ? (best.price <= target ? "Đã đạt mục tiêu" : `Còn cách ${vnd(best.price - target)}`) : `Báo khi giá ≤ mức này hoặc giảm ≥ ${cfg.flights.min_drop_percent}%`, meter) +
+    kpi(ICON.news, "Tin lễ hội 2027", String(news.length), news.length ? `${imp} tin quan trọng (lịch, vé, huỷ…)` : "Chưa có tin chính thức");
 }
 
 function renderChartView() {
@@ -323,7 +485,7 @@ function renderChart() {
   $("legend").innerHTML = legend.length > 1 ? legend.map((l) => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`).join("") : "";
   const times = [...new Set(series.flatMap((s) => Object.keys(s.pts)))].sort();
   if (!times.length) {
-    wrap.insertAdjacentHTML("beforeend", `<div class="empty">Chưa có dữ liệu giá. Biểu đồ sẽ hiện khi các hãng mở bán vé cho ngày bạn chọn —<br>thường khoảng 11 tháng trước ngày bay.</div>`);
+    wrap.insertAdjacentHTML("beforeend", `<div class="empty"><span class="big">🗓️</span>Chưa có dữ liệu giá. Biểu đồ sẽ hiện khi các hãng mở bán vé<br>cho ngày bạn chọn — thường khoảng 11 tháng trước ngày bay.</div>`);
     return;
   }
   const W = Math.max(wrap.clientWidth, 320), H = 280, m = { l: 56, r: 16, t: 10, b: 28 };
@@ -388,12 +550,16 @@ function renderTable() {
   if (!want.length) { $("table").innerHTML = `<div class="empty">Chưa chọn ngày bay nào.</div>`; return; }
   const stopTxt = (n) => n === 0 ? "bay thẳng" : n + " điểm dừng";
   const dur = (m) => m ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : "";
+  let lastDir = null;
   const rows = want.map(([o, d, fd]) => {
+    const dir = d === f.destination ? "out" : "ret";
+    const group = dir !== lastDir ? `<tr class="group"><td colspan="5">${dir === "out" ? "Chiều đi · tới Chiang Mai" : "Chiều về · từ Chiang Mai"}</td></tr>` : "";
+    lastDir = dir;
     const k = `${o}|${d}|${fd}`, r = idx[k];
     let st, price = "—", detail = "", extra = "";
     if (!r) st = `<span class="pill wait">Chưa kiểm tra</span>`;
     else if (r.status === "ok") {
-      st = r.price <= f.target_price_vnd ? `<span class="pill ok">🎯 Đạt mục tiêu</span>` : `<span class="pill ok">Đang bán</span>`;
+      st = r.price <= f.target_price_vnd ? `<span class="pill ok">Đạt mục tiêu</span>` : `<span class="pill ok">Đang bán</span>`;
       price = `<a href="${esc(r.url)}" target="_blank" rel="noopener">${vnd(r.price)}</a>`;
       detail = `<div class="small">${esc(r.airlines)} · ${stopTxt(r.stops)} · ${esc(r.depart_time)}→${esc(r.arrive_time)}</div>`;
       if (r.offers && r.offers.length > 1) {
@@ -407,14 +573,14 @@ function renderTable() {
     } else if (r.status === "not_found") st = `<span class="pill wait">Chưa mở bán</span>`;
     else st = `<span class="pill err" title="${esc(r.error)}">Lỗi</span>`;
     const low = r && r.low != null ? vnd(r.low) : "—";
-    return `<tr><td><span class="route"><span class="dot" style="background:${colorFor(cfg, o, d)}"></span>${esc(o)} → ${esc(d)}</span>${detail}</td>
-      <td>${dmy(fd)}</td><td class="num">${price}</td><td class="num">${low}</td><td>${st}</td></tr>${extra}`;
+    return group + `<tr><td><span class="route"><span class="dot" style="background:${colorFor(cfg, o, d)}"></span>${esc(o)} → ${esc(d)}</span>${detail}</td>
+      <td>${dmy(fd)}</td><td class="num">${price}${r && r.status === "ok" ? "" : `<div class="m-only" style="justify-content:flex-end;margin-top:4px">${st}</div>`}</td><td class="num">${low}</td><td>${st}</td></tr>${extra}`;
   }).join("");
-  $("table").innerHTML = `<table><thead><tr><th>Tuyến</th><th>Ngày bay</th><th class="num">Giá hiện tại</th><th class="num">Thấp nhất từng thấy</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $("table").innerHTML = `<table class="fares"><thead><tr><th>Tuyến</th><th>Ngày bay</th><th class="num">Giá hiện tại</th><th class="num">Thấp nhất</th><th>Trạng thái</th></tr></thead><tbody>${rows}</tbody></table>`;
   $("table").querySelectorAll(".linkbtn").forEach((b) => b.onclick = () => {
     const k = b.dataset.k; openOffers.has(k) ? openOffers.delete(k) : openOffers.add(k); renderTable();
   });
-  $("tableNote").textContent = "Giá một chiều, hạng phổ thông, 1 người lớn, lấy từ Google Flights. Bấm vào giá để mở trang đặt vé.";
+  $("tableNote").textContent = "Một chiều · phổ thông · 1 người lớn · bấm vào giá để đặt vé";
 }
 
 const PW_KEY = "cmt_dashboard_pw";
@@ -434,23 +600,23 @@ async function renderStaticNote() {
   const repo = state.repo;
   let enabled = false;
   try { const r = await fetch("/api/status", { cache: "no-store" }); enabled = r.ok && (await r.json()).enabled; } catch { /* chưa cài Functions */ }
-  const intro = `<h2>⚙️ Cài đặt & kiểm tra</h2>
+  const intro = `<h2 style="margin-bottom:6px"><span class="ico" aria-hidden="true">${ICON.sliders}</span>Điều khiển</h2>
     <p class="small" style="margin-top:0">Chạy tự động trên GitHub Actions (giá vé mỗi ${state.config.flights.check_every_hours} giờ, tin tức mỗi ${state.config.news.check_every_hours} giờ), kể cả khi laptop tắt.</p>`;
   if (!enabled) {
     $("settingsBox").style.display = "none";
     $("staticNote").innerHTML = intro + (repo ? `<div class="actions" style="margin-bottom:8px">
-      <a href="https://github.com/${esc(repo)}/actions/workflows/tracker.yml" target="_blank" rel="noopener"><button>▶ Kiểm tra ngay</button></a>
-      <a href="https://github.com/${esc(repo)}/edit/main/config.json" target="_blank" rel="noopener"><button>✏️ Sửa ngày bay / giá mục tiêu</button></a></div>
+      <a href="https://github.com/${esc(repo)}/actions/workflows/tracker.yml" target="_blank" rel="noopener"><button>${ICON.play} Kiểm tra ngay</button></a>
+      <a href="https://github.com/${esc(repo)}/edit/main/config.json" target="_blank" rel="noopener"><button>${ICON.pencil} Sửa ngày bay / giá mục tiêu</button></a></div>
       <p class="small">Muốn sửa trực tiếp tại đây: làm bước 6 trong HUONG_DAN.md (tạo mật khẩu dashboard).</p>` : "");
     return;
   }
   const saved = !!localStorage.getItem(PW_KEY);
   $("staticNote").innerHTML = intro + `
     <div id="pwBox">${saved
-      ? `<p class="small">🔑 Đã ghi nhớ mật khẩu trên thiết bị này · <button class="linkbtn" id="sForget">Quên mật khẩu</button></p>`
+      ? `<p class="small" style="display:flex;align-items:center;gap:6px">${ICON.key} Đã ghi nhớ mật khẩu trên thiết bị này · <button class="linkbtn" id="sForget">Quên mật khẩu</button></p>`
       : `<div class="row"><div><label for="sPw">Mật khẩu dashboard</label><input id="sPw" type="password" autocomplete="current-password"></div></div>
          <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input id="sRemember" type="checkbox" checked style="width:auto">Ghi nhớ trên thiết bị này</label>`}</div>
-    <div class="actions" style="margin:10px 0 4px"><button id="sRun">▶ Kiểm tra ngay</button></div>
+    <div class="actions" style="margin:12px 0 4px"><button class="primary" id="sRun">${ICON.play} Kiểm tra ngay</button></div>
     <div class="msg" id="runMsg"></div>`;
   if ($("sForget")) $("sForget").onclick = () => { localStorage.removeItem(PW_KEY); renderStaticNote(); };
   $("sRun").onclick = async () => {
@@ -467,16 +633,26 @@ async function renderStaticNote() {
 
 function renderNews() {
   const { news } = state;
-  if (!news.length) { $("news").innerHTML = `<div class="empty">Chưa có tin. Bấm “Kiểm tra tin ngay”.</div>`; return; }
-  $("news").innerHTML = "<ul>" + news.map((n) => `<li>${n.important ? '<span class="tag">QUAN TRỌNG</span>' : ""}<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+  if (!news.length) { $("news").innerHTML = `<div class="empty"><span class="big">🕯️</span>Chưa có tin về lễ hội 2027.<br>Bạn sẽ nhận Telegram ngay khi có tin mới.</div>`; return; }
+  $("news").innerHTML = '<ul class="feed">' + news.map((n) => `<li>${n.important ? '<span class="tag">QUAN TRỌNG</span>' : ""}<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>
     <div class="small">${esc(n.source)}${n.published ? " · " + new Date(n.published).toLocaleDateString("vi-VN") : ""}</div></li>`).join("") + "</ul>";
 }
 
+const ALERT_KIND = { on_sale: ["Mở bán", "ok"], price_drop: ["Giảm giá", "ok"], target: ["Đạt mục tiêu", "ok"], news: ["Tin tức", "wait"], test: ["Thử", "wait"] };
 function renderAlerts() {
   const { alerts } = state;
   if (!alerts.length) { $("alerts").innerHTML = `<div class="empty">Chưa có thông báo nào.</div>`; return; }
-  const strip = (s) => { const d = document.createElement("div"); d.innerHTML = s; return d.textContent; };
-  $("alerts").innerHTML = "<ul>" + alerts.map((a) => `<li><div class="small">${dt(a.created_at)} · ${a.sent ? "✅ đã gửi Telegram" : "⚠️ chưa gửi (chưa kết nối Telegram)"}</div>${esc(strip(a.message))}</li>`).join("") + "</ul>";
+  const strip = (h) => { const d = document.createElement("div"); d.innerHTML = h.replace(/<br\s*\/?>/g, "\n"); return d.textContent; };
+  const clean = (l) => l.replace(/^[\p{Extended_Pictographic}️‍•❗\s]+/u, "").trim();
+  $("alerts").innerHTML = '<ul class="feed">' + alerts.map((a) => {
+    const lines = strip(a.message).split("\n").map(clean).filter(Boolean);
+    const [kind, cls] = ALERT_KIND[a.kind] || [a.kind, "wait"];
+    const body = lines.slice(1).filter((l) => !/^Xem trên Google Flights|^Hãng khác/.test(l)).slice(0, 3);
+    return `<li><div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <span class="pill ${cls}">${esc(kind)}</span><span class="small">${esc(dt(a.created_at))}${a.sent ? "" : " · chưa gửi"}</span></div>
+      <div style="color:var(--text);font-weight:500;margin-top:6px">${esc(lines[0] || "")}</div>
+      ${body.length ? `<div class="small" style="margin-top:2px">${body.map(esc).join(" · ")}</div>` : ""}</li>`;
+  }).join("") + "</ul>";
 }
 
 function renderSettings() {
