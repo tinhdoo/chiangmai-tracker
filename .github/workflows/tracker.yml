@@ -61,9 +61,12 @@ jobs:
         run: |
           tmp=$(mktemp -d)
           cp data/tracker.db "$tmp/"
+          # Nhánh data chỉ chứa dữ liệu, không phải trang web: nếu repo có nối với Vercel,
+          # file này bảo Vercel đừng build nhánh này (trước đây mỗi lượt chạy sinh 1 bản build lỗi).
+          printf '{\n  "git": { "deploymentEnabled": false }\n}\n' > "$tmp/vercel.json"
           cd "$tmp"
           git init -q -b data
-          git add tracker.db
+          git add tracker.db vercel.json
           git -c user.name="tracker-bot" -c user.email="actions@users.noreply.github.com" commit -qm "data $(date -Iseconds)"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
 
